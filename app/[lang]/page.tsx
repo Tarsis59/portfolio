@@ -3,6 +3,8 @@ import { getContent, githubStats, isLocale } from "@/content";
 import { Hero } from "@/components/sections/Hero";
 import { Metrics } from "@/components/sections/Metrics";
 import { Services } from "@/components/sections/Services";
+import { Cases } from "@/components/sections/Cases";
+import { Projects } from "@/components/sections/Projects";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -14,6 +16,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Hero content={c} />
       <Metrics metrics={c.metrics} contributions={githubStats.contributions} locale={lang} title={c.ui.metricsTitle} />
       <Services services={c.services} title={c.ui.servicesTitle} />
+      <Cases content={c} />
+      <Projects content={c} />
     </>
   );
 }
