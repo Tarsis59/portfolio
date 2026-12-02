@@ -3,22 +3,11 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useMotionPrefs } from "@/components/providers/MotionProvider";
+import { canRunScene } from "./scene-support";
 
 const ConstellationCanvas = dynamic(() => import("./ConstellationCanvas"), { ssr: false });
 
 const noop = () => () => {};
-// The live scene is reserved for capable desktops: phones and low-core devices get
-// the static poster (performance budget from the spec's cut order).
-function canRunScene() {
-  try {
-    if (!window.matchMedia("(min-width: 768px) and (pointer: fine)").matches) return false;
-    if ((navigator.hardwareConcurrency ?? 8) < 4) return false;
-    const c = document.createElement("canvas");
-    return Boolean(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
 
 export function HeroVisual({ labels, alt }: { labels: string[]; alt: string }) {
   const { reduced } = useMotionPrefs();

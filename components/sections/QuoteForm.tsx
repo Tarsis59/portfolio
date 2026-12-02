@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Locale, SiteContent } from "@/content";
 import { QUOTE_TYPES, buildMailtoUrl, buildQuoteMessage, buildWhatsAppUrl, quoteSchema, type Quote } from "@/lib/quote";
 import { Mail, Whatsapp } from "@/components/ui/Icon";
+import { openExternal } from "@/lib/open-external";
 
 type Props = { locale: Locale; ui: SiteContent["ui"] };
 type Errors = Partial<Record<keyof Quote, string>>;
@@ -30,7 +31,7 @@ export function QuoteForm({ locale, ui }: Props) {
       return;
     }
     setErrors({});
-    window.open(buildWhatsAppUrl(buildQuoteMessage(parsed.data, locale)), "_blank", "noopener,noreferrer");
+    openExternal(buildWhatsAppUrl(buildQuoteMessage(parsed.data, locale)));
   };
 
   const set = (k: keyof Quote) => (e: { target: { value: string } }) => setValues((v) => ({ ...v, [k]: e.target.value }));
