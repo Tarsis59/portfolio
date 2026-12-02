@@ -7,7 +7,7 @@ test.describe("quote form", () => {
       (window as unknown as { __opened: string[] }).__opened = [];
       window.open = ((url: string) => {
         (window as unknown as { __opened: string[] }).__opened.push(url);
-        return null;
+        return { opener: {} } as unknown as Window;
       }) as typeof window.open;
     });
     const form = page.locator("#contato form");
@@ -28,7 +28,7 @@ test.describe("quote form", () => {
       (window as unknown as { __opened: string[] }).__opened = [];
       window.open = ((url: string) => {
         (window as unknown as { __opened: string[] }).__opened.push(url);
-        return null;
+        return { opener: {} } as unknown as Window;
       }) as typeof window.open;
     });
     const form = page.locator("#contato form");
