@@ -24,6 +24,9 @@ describe("checkText", () => {
     expect(rules("fulano@empresa.com")).toContain("email");
     expect(checkText("tarsiscarvalhobarreto@gmail.com")).toEqual([]);
   });
+  it("allows reserved example domains used in test fixtures", () => {
+    expect(checkText("maria@example.com e joao@test.example.org")).toEqual([]);
+  });
   it("flags a Supabase project URL", () => {
     expect(rules("https://abcdefghijklmnopqrst.supabase.co")).toContain("supabase-ref");
   });

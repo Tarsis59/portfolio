@@ -25,7 +25,8 @@ const PATTERNS: { rule: string; re: RegExp; allow?: (m: string) => boolean }[] =
   {
     rule: "email",
     re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g,
-    allow: (m) => ALLOWED_EMAILS.has(m.toLowerCase()),
+    allow: (m) =>
+      ALLOWED_EMAILS.has(m.toLowerCase()) || /@(?:[a-z0-9-]+\.)*example\.(?:com|org|net)$/i.test(m),
   },
   { rule: "supabase-ref", re: /\b[a-z]{20}\.supabase\.co\b/g },
 ];

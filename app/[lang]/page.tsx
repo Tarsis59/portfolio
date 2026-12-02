@@ -9,6 +9,7 @@ import { AgentDemo } from "@/components/sections/AgentDemo";
 import { Experience } from "@/components/sections/Experience";
 import { Stack } from "@/components/sections/Stack";
 import { Fundamentals } from "@/components/sections/Fundamentals";
+import { Contact } from "@/components/sections/Contact";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -26,6 +27,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Experience content={c} />
       <Stack content={c} />
       <Fundamentals content={c} />
+      <Contact locale={lang} content={c} />
     </>
   );
 }
