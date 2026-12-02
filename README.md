@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Társis Barreto — portfólio
 
-## Getting Started
+Site pessoal bilíngue (PT/EN) com cena 3D, estudos de caso montados pela rolagem, demonstração roteirizada de agente de IA, pedido de orçamento via WhatsApp/e-mail e currículo em PDF gerado a partir do mesmo conteúdo.
 
-First, run the development server:
+**Stack:** Next.js 16.4 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS v4, React Three Fiber, GSAP + ScrollTrigger, Lenis, zod, Vitest, Playwright + axe, Lighthouse CI.
+
+## Como rodar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev          # desenvolvimento
+npm run build && npm start
+npm test             # unitários (Vitest)
+npm run e2e          # navegador (Playwright, porta 4317)
+npm run cv           # gera public/*.pdf a partir de /cv e /en/cv (após o build)
+npm run check:content # bloqueia dados de clientes (telefones, CPF, IPs, e-mails, nomes da lista local)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estrutura
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `content/` — todo texto e número do site, tipado e validado (PT e EN). Mudou aqui, muda no site e no currículo.
+- `app/[lang]/` — páginas por idioma (português na raiz, inglês em `/en`), via `proxy.ts`.
+- `components/sections/` — seções da página; `components/three/` — cena 3D (carregada só em desktop, com imagem estática de reserva).
+- `scripts/` — geração do currículo, estatísticas do GitHub (Action diária) e capturas de revisão.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Qualidade (medida em 2026-12-02, Lighthouse mobile simulado)
 
-## Learn More
+| Página | Desempenho | Acessibilidade | Boas práticas | SEO |
+|---|---|---|---|---|
+| `/` | 79–83 | 97 | 100 | 100 |
+| `/en` | 100 | 97 | 100 | 100 |
 
-To learn more about Next.js, take a look at the following resources:
+Acessibilidade, boas práticas e SEO são obrigatórios na CI; desempenho é meta acompanhada (≥ 90).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Privacidade
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Projetos de clientes são descritos sem nomes. A lista de nomes bloqueados fica só na máquina do autor (`.client-blocklist.txt`, fora do Git); a CI verifica padrões genéricos.

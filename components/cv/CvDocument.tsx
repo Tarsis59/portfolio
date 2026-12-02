@@ -38,7 +38,7 @@ body::before { display: none !important; }
 .cv-stack { font-size: 7.1pt; color: #64748b; margin-top: .8mm; }
 .cv-proj { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
 .cv-pc { border: .25mm solid #e2e8f0; border-radius: 2.4mm; padding: 2.6mm 3mm; break-inside: avoid; }
-.cv-pc small { display: block; font-size: 6.6pt; color: #0ea5a4; text-transform: uppercase; letter-spacing: .6pt; font-weight: 600; }
+.cv-pc small { display: block; font-size: 6.6pt; color: #0b7f7e; text-transform: uppercase; letter-spacing: .6pt; font-weight: 600; }
 .cv-pc b { font-size: 8.8pt; } .cv-pc p { margin: 1mm 0 0; font-size: 7.7pt; color: #334155; } .cv-pc em { display: block; font-style: normal; margin-top: 1.2mm; font-size: 6.8pt; color: #64748b; }
 @media screen { .cv { padding: 24px 0; background: #e5e7eb; } .cv-page { box-shadow: 0 10px 30px rgba(0,0,0,.15); margin-bottom: 24px; } }
 `;

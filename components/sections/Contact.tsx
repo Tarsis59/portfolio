@@ -16,7 +16,7 @@ export function Contact({ locale, content }: { locale: Locale; content: SiteCont
         <h2 id="contato-titulo" className="font-display text-[clamp(2.4rem,7vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.04em]">
           {ui.contactTitle}
         </h2>
-        <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 [&>*]:min-w-0">
           <div>
             <h3 className="font-display text-xl font-semibold">{ui.forRecruiters}</h3>
             <ul className="mt-5 divide-y divide-border/70 border-y border-border/70">
@@ -30,7 +30,7 @@ export function Contact({ locale, content }: { locale: Locale; content: SiteCont
                   >
                     <Icon size={18} />
                     <span className="w-24 shrink-0 text-sm text-muted">{label}</span>
-                    <span className="min-w-0 break-words font-medium">{value}</span>
+                    <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{value}</span>
                   </a>
                 </li>
               ))}

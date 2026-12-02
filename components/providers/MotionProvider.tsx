@@ -26,6 +26,11 @@ export function MotionProvider({ children }: { children: ReactNode }) {
         setPrefs({ reduced: true, lenis: null });
         return;
       }
+      // Touch devices keep native scrolling: smoother and cheaper than a JS scroller.
+      if (window.matchMedia("(pointer: coarse)").matches) {
+        setPrefs({ reduced: false, lenis: null });
+        return;
+      }
       lenis = new Lenis({ lerp: 0.1, smoothWheel: true, anchors: { offset: -72 } });
       lenis.on("scroll", ScrollTrigger.update);
       tick = (time: number) => lenis?.raf(time * 1000);
