@@ -9,7 +9,7 @@ import { CaseDiagram } from "./CaseDiagram";
 
 type Labels = { problem: string; solution: string; results: string; teamBadge: string };
 
-export function CaseArticle({ item, labels, index }: { item: CaseStudy; labels: Labels; index: number }) {
+export function CaseArticle({ item, labels }: { item: CaseStudy; labels: Labels }) {
   const ref = useRef<HTMLElement>(null);
   const { reduced } = useMotionPrefs();
   // null = not pinned (mobile, reduced motion, before setup): every step is shown.
@@ -43,8 +43,19 @@ export function CaseArticle({ item, labels, index }: { item: CaseStudy; labels: 
       aria-labelledby={`caso-${item.slug}-titulo`}
       className="relative border-t border-border/70 bg-bg py-12 lg:flex lg:min-h-[calc(100svh-4rem)] lg:flex-col lg:justify-center"
     >
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
-        <span className="font-display tabular-nums text-text">{String(index + 1).padStart(2, "0")} / 05</span>
+      <div className="relative">
+        <span
+          aria-hidden
+          className="absolute -left-10 top-[1.05rem] hidden size-[11px] rounded-full border-2 border-accent-2 bg-bg shadow-[0_0_0_4px_var(--bg)] lg:block"
+        />
+        <h3
+          id={`caso-${item.slug}-titulo`}
+          className="max-w-4xl text-balance font-display text-2xl font-semibold leading-tight tracking-[-0.02em] sm:text-4xl"
+        >
+          {item.title}
+        </h3>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
         <span>{item.client}</span>
         {item.team ? (
           <span className="rounded-full border border-accent-2/60 px-2.5 py-0.5 text-xs font-medium text-accent-2">
@@ -52,12 +63,6 @@ export function CaseArticle({ item, labels, index }: { item: CaseStudy; labels: 
           </span>
         ) : null}
       </div>
-      <h3
-        id={`caso-${item.slug}-titulo`}
-        className="mt-4 max-w-4xl text-balance font-display text-2xl font-semibold leading-tight tracking-[-0.02em] sm:text-4xl"
-      >
-        {item.title}
-      </h3>
 
       <div className="mt-10">
         <CaseDiagram steps={item.steps} progress={progress} />

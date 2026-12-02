@@ -119,20 +119,27 @@ export function AgentDemo({ locale, ui }: Props) {
               {ui.agentInside}
             </h3>
             {lastInside ? (
-              <dl className="mt-5 space-y-4 text-sm">
-                <div>
-                  <dt className="text-muted">{locale === "pt" ? "Ferramenta chamada" : "Tool called"}</dt>
-                  <dd className="mt-1 break-words font-mono text-[0.85rem] text-lime">{lastInside.tool}</dd>
-                </div>
-                <div>
-                  <dt className="text-muted">{locale === "pt" ? "Dado consultado" : "Data used"}</dt>
-                  <dd className="mt-1">{lastInside.data}</dd>
-                </div>
-                <div>
-                  <dt className="text-muted">{locale === "pt" ? "Regra aplicada" : "Rule applied"}</dt>
-                  <dd className="mt-1">{lastInside.decision}</dd>
-                </div>
-              </dl>
+              <div className="relative mt-5">
+                <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-border">
+                  <span key={lastInside.tool + lastInside.decision} className="wire-grow absolute inset-0 block bg-accent-2" />
+                </span>
+                <dl className="space-y-5 pl-8 text-sm">
+                  {[
+                    { term: locale === "pt" ? "Ferramenta chamada" : "Tool called", value: lastInside.tool, mono: true },
+                    { term: locale === "pt" ? "Dado consultado" : "Data used", value: lastInside.data, mono: false },
+                    { term: locale === "pt" ? "Regra aplicada" : "Rule applied", value: lastInside.decision, mono: false },
+                  ].map((row) => (
+                    <div key={row.term} className="relative">
+                      <span
+                        aria-hidden
+                        className="absolute -left-8 top-1 block size-[11px] rounded-full border-2 border-lime bg-lime shadow-[0_0_12px_var(--lime)]"
+                      />
+                      <dt className="text-muted">{row.term}</dt>
+                      <dd className={row.mono ? "mt-1 break-words font-mono text-[0.85rem] text-lime" : "mt-1"}>{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             ) : (
               <p className="mt-5 text-sm text-muted">
                 {locale === "pt"

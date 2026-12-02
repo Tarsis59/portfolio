@@ -18,6 +18,6 @@ STORY: See the network → read one sentence of value → choose a door (hiring 
 
 FIRST VIEWPORT: Full-bleed 3D constellation fills the viewport; the name sits low-left at display scale inside the scene, with the value line under it and the two door buttons plus WhatsApp in one row; nav is a thin top rail. Primary action: the two doors, always visible above the fold at 360 px.
 
-FORM: Living system map (user-pinned palette and type). seed: none (direction pinned by the user-approved spec; no roll).
+FORM: Living system map (user-pinned palette and type). Authority: the user approved the spec on 2026-12-02 ("vamos seguir com o A"; spec docs/superpowers/specs/2026-12-02-site-portfolio-design.md). seed: none (unavailable — direction pinned by that approval, no roll).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

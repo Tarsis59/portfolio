@@ -35,7 +35,7 @@ export function HeroVisual({ labels, alt }: { labels: string[]; alt: string }) {
         alt={live ? "" : alt}
         aria-hidden={live || undefined}
         fetchPriority="high"
-        className={`absolute inset-x-0 top-0 h-[52%] w-full object-cover object-right-top md:h-full transition-opacity duration-700 ${live ? "opacity-0" : "opacity-90"}`}
+        className={`absolute inset-x-0 top-0 h-[52%] w-full object-cover object-[72%_0%] md:h-full md:object-right-top transition-opacity duration-700 ${live ? "opacity-0" : "opacity-90"}`}
       />
       {live ? <ConstellationCanvas labels={labels} /> : null}
     </div>

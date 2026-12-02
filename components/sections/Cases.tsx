@@ -13,9 +13,14 @@ export function Cases({ content }: { content: SiteContent }) {
         >
           {ui.casesTitle}
         </h2>
-        <div className="mt-12">
-          {cases.map((item, i) => (
-            <CaseArticle key={item.slug} item={item} labels={labels} index={i} />
+        <div className="relative mt-12 lg:pl-10">
+          {/* The hero's wire runs on through every case: each case is a station on it. */}
+          <span
+            aria-hidden
+            className="absolute -top-40 bottom-0 left-[5px] hidden w-px bg-gradient-to-b from-transparent via-accent-2/70 to-border lg:block"
+          />
+          {cases.map((item) => (
+            <CaseArticle key={item.slug} item={item} labels={labels} />
           ))}
         </div>
       </div>

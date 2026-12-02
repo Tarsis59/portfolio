@@ -34,7 +34,7 @@ const ACCENT = new THREE.Color("#2f5bff");
 const FLOW = new THREE.Color("#0ea5a4");
 const LIVE = new THREE.Color("#b9f24a");
 
-function Pulse({ from, to, offset, speed }: { from: THREE.Vector3; to: THREE.Vector3; offset: number; speed: number }) {
+function Pulse({ from, to, offset, speed, size }: { from: THREE.Vector3; to: THREE.Vector3; offset: number; speed: number; size: number }) {
   const ref = useRef<THREE.Mesh>(null);
   useFrame(({ clock }) => {
     const t = (clock.elapsedTime * speed + offset) % 1;
@@ -44,7 +44,7 @@ function Pulse({ from, to, offset, speed }: { from: THREE.Vector3; to: THREE.Vec
   });
   return (
     <mesh ref={ref}>
-      <sphereGeometry args={[0.035, 12, 12]} />
+      <sphereGeometry args={[0.035 * size, 12, 12]} />
       <meshBasicMaterial color={LIVE} toneMapped={false} />
     </mesh>
   );
@@ -80,21 +80,29 @@ export default function Constellation({ scrollProgress, labelRefs }: Constellati
   // Visible world size at z=0 for the resting camera (z=7, fov 42).
   const worldH = 2 * Math.tan(THREE.MathUtils.degToRad(21)) * 7;
   const worldW = worldH * (size.width / size.height);
-  // Cluster bounds: x 0.5..4.6 (centre 2.55), y -1.1..1.5 (centre 0.2).
-  const s = narrow ? Math.min(1, worldW / 5.4) : Math.min(1.15, worldW / 10.5);
-  const anchor: [number, number] = narrow ? [0, worldH * 0.22] : [worldW * 0.2, worldH * 0.16];
-  const groupPos: [number, number, number] = [anchor[0] - 2.55 * s, anchor[1] - 0.2 * s, 0];
+  // Cluster bounds: x 0.5..4.6 (centre 2.55, span 4.1), y -1.1..1.5 (centre 0.2, span 2.6).
+  // Narrow screens: uniform scale above the headline. Desktop: the map is stretched
+  // across ~85% of the width but kept in the band between the header and the headline
+  // (14%..46% of the height); only positions stretch, spheres keep their shape.
+  const s = Math.min(1, worldW / 5.4);
+  const sx = narrow ? s : (worldW * 0.82) / 4.1;
+  const sy = narrow ? s : (worldH * 0.3) / 2.6;
+  const k = narrow ? s : 0.95;
+  const anchor: [number, number] = narrow ? [0, worldH * 0.22] : [worldW * 0.02, worldH * 0.2];
 
-  const points = useMemo(() => NODES.map(([x, y, z]) => new THREE.Vector3(x, y, z)), []);
+  const points = useMemo(
+    () => NODES.map(([x, y, z]) => new THREE.Vector3((x - 2.55) * sx, (y - 0.2) * sy, z)),
+    [sx, sy],
+  );
   const lineGeometry = useMemo(() => {
     const g = new THREE.BufferGeometry();
     const arr = new Float32Array(EDGES.length * 6);
     EDGES.forEach(([a, b], i) => {
-      arr.set([...NODES[a], ...NODES[b]], i * 6);
+      arr.set([...points[a].toArray(), ...points[b].toArray()], i * 6);
     });
     g.setAttribute("position", new THREE.BufferAttribute(arr, 3));
     return g;
-  }, []);
+  }, [points]);
 
   useFrame((state, delta) => {
     const { clock, camera, pointer, size } = state;
@@ -115,7 +123,7 @@ export default function Constellation({ scrollProgress, labelRefs }: Constellati
       const el = labelRefs.current[i];
       if (!el) return;
       tmp.copy(p);
-      tmp.y += i === HUB ? 0.42 : 0.3;
+      tmp.y += (i === HUB ? 0.42 : 0.3) * k;
       g.localToWorld(tmp).project(camera);
       const x = (tmp.x * 0.5 + 0.5) * size.width;
       const y = (-tmp.y * 0.5 + 0.5) * size.height;
@@ -125,15 +133,17 @@ export default function Constellation({ scrollProgress, labelRefs }: Constellati
   });
 
   return (
-    <group ref={group} position={groupPos} scale={s}>
-      <Dust />
+    <group ref={group} position={[anchor[0], anchor[1], 0]}>
+      <group position={[-2.55 * k, -0.2 * k, 0]} scale={k}>
+        <Dust />
+      </group>
       <lineSegments geometry={lineGeometry}>
         <lineBasicMaterial color={FLOW} transparent opacity={0.5} />
       </lineSegments>
       {points.map((p, i) => (
         <group key={i} position={p}>
           <mesh>
-            <sphereGeometry args={[i === HUB ? 0.16 : 0.1, 32, 32]} />
+            <sphereGeometry args={[(i === HUB ? 0.16 : 0.1) * k, 32, 32]} />
             <meshStandardMaterial
               color={i === HUB ? LIVE : ACCENT}
               emissive={i === HUB ? LIVE : ACCENT}
@@ -142,13 +152,13 @@ export default function Constellation({ scrollProgress, labelRefs }: Constellati
             />
           </mesh>
           <mesh>
-            <sphereGeometry args={[i === HUB ? 0.32 : 0.2, 24, 24]} />
+            <sphereGeometry args={[(i === HUB ? 0.32 : 0.2) * k, 24, 24]} />
             <meshBasicMaterial color={i === HUB ? LIVE : ACCENT} transparent opacity={0.12} depthWrite={false} />
           </mesh>
         </group>
       ))}
       {EDGES.map(([a, b], i) => (
-        <Pulse key={i} from={points[a]} to={points[b]} offset={i * 0.37} speed={0.16 + (i % 3) * 0.05} />
+        <Pulse key={i} from={points[a]} to={points[b]} offset={i * 0.37} speed={0.16 + (i % 3) * 0.05} size={k} />
       ))}
     </group>
   );
