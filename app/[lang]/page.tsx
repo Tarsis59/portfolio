@@ -6,6 +6,9 @@ import { Services } from "@/components/sections/Services";
 import { Cases } from "@/components/sections/Cases";
 import { Projects } from "@/components/sections/Projects";
 import { AgentDemo } from "@/components/sections/AgentDemo";
+import { Experience } from "@/components/sections/Experience";
+import { Stack } from "@/components/sections/Stack";
+import { Fundamentals } from "@/components/sections/Fundamentals";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -20,6 +23,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Cases content={c} />
       <AgentDemo locale={lang} ui={c.ui} />
       <Projects content={c} />
+      <Experience content={c} />
+      <Stack content={c} />
+      <Fundamentals content={c} />
     </>
   );
 }
