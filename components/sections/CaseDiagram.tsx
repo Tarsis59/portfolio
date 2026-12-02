@@ -33,8 +33,8 @@ export function CaseDiagram({ steps, progress }: { steps: CaseStep[]; progress: 
                 }`}
               />
               <div
-                className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  visible ? "translate-y-0 opacity-100" : "translate-y-1.5 opacity-35"
+                className={`transition-[color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  visible ? "translate-y-0 text-text" : "translate-y-1.5 text-muted"
                 }`}
               >
                 <p className="font-display text-[0.95rem] font-semibold">{step.label}</p>

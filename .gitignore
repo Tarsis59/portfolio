@@ -48,3 +48,6 @@ next-env.d.ts
 /blob-report
 .lighthouseci
 .superpowers/
+
+.vercel
+.env*
