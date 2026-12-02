@@ -31,6 +31,12 @@ describe("checkText", () => {
     expect(rules("Acme Corp contratou", ["acme"])).toContain("blocklist");
     expect(checkText("acmeist", ["acme"])).toEqual([]);
   });
+  it("does not flag plain integer constants as phones", () => {
+    expect(checkText("seed = (seed * 16807) % 2147483647")).toEqual([]);
+  });
+  it("still flags an unformatted phone with country code", () => {
+    expect(rules("wa.me/5511912345678")).toContain("phone");
+  });
   it("does not flag version numbers or dates", () => {
     expect(checkText("Next.js 16.4.6, versão 0.187.0, em 2026-12-02")).toEqual([]);
   });

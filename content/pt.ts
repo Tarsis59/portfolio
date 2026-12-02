@@ -427,6 +427,7 @@ export const pt: SiteContent = {
     dismiss: "Fechar",
     themeToggle: "Alternar tema",
     skip: "Pular para o conteúdo",
+    nodes: "WhatsApp|Agente IA|Banco de dados|n8n|API|Painel",
     heroAlt: "Constelação de sistemas: WhatsApp, agente de IA, banco de dados, n8n, API e painel conectados",
   },
 };

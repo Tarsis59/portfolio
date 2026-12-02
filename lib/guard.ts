@@ -10,7 +10,12 @@ const PATTERNS: { rule: string; re: RegExp; allow?: (m: string) => boolean }[] =
   {
     rule: "phone",
     re: /(?<![\d.])(?:\+?55[\s-]?)?\(?\d{2}\)?[\s-]?9?\d{4}[\s-]?\d{4}(?![\d.])/g,
-    allow: (m) => m.replace(/\D/g, "").endsWith(OWN_PHONE),
+    allow: (m) => {
+      const digits = m.replace(/\D/g, "");
+      if (digits.endsWith(OWN_PHONE)) return true;
+      // A bare digit run is only a phone in the international form 55 + DDD + number.
+      return /^\d+$/.test(m) && !/^55\d{10,11}$/.test(m);
+    },
   },
   {
     rule: "ipv4",

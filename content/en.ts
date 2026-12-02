@@ -322,6 +322,7 @@ export const en: SiteContent = {
     dismiss: "Close",
     themeToggle: "Toggle theme",
     skip: "Skip to content",
+    nodes: "WhatsApp|AI agent|Database|n8n|API|Dashboard",
     heroAlt: "Constellation of systems: WhatsApp, AI agent, database, n8n, API and dashboard connected",
   },
 };

@@ -15,9 +15,9 @@ test.describe("shell, locales and SEO", () => {
 
   test("locale switch goes to English and back", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: "English" }).click();
+    await page.getByRole("link", { name: "English", exact: true }).click();
     await expect(page).toHaveURL(/\/en$/);
-    await page.getByRole("link", { name: "Português" }).click();
+    await page.getByRole("link", { name: "Português", exact: true }).click();
     await expect(page).toHaveURL(/:\d+\/$/);
   });
 
