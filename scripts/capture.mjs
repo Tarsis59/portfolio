@@ -47,6 +47,32 @@ try {
       await page.close();
     }
   }
+  // Mobile poster: the live scene only runs on wide fine-pointer screens, so the
+  // capture pretends the media query matches to render the narrow layout at phone size.
+  if (paths.includes("/")) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    await ctx.addInitScript(() => {
+      const real = window.matchMedia.bind(window);
+      window.matchMedia = (q) =>
+        q.includes("pointer: fine") ? { ...real(q), matches: true, media: q } : real(q);
+    });
+    const page = await ctx.newPage();
+    await page.goto(base + "/", { waitUntil: "networkidle" });
+    await page.waitForTimeout(3000);
+    await page.addStyleTag({
+      content: "header,[role=status],#inicio>div:not(.absolute),#inicio h1,#inicio p,#inicio a{visibility:hidden!important}",
+    });
+    await page.waitForTimeout(600);
+    await page.locator("#inicio").screenshot({ path: "public/hero-fallback-mobile.png" });
+    // Agent panel evidence: scroll the demo into view and let the first script play.
+    await ctx.close();
+    const desk = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await desk.goto(base + "/", { waitUntil: "networkidle" });
+    await desk.locator("#agente").scrollIntoViewIfNeeded();
+    await desk.waitForTimeout(9000);
+    await desk.locator("#agente").screenshot({ path: ".impeccable/review/agent-desktop.png" });
+    await desk.close();
+  }
   await browser.close();
   console.log("captures written to .impeccable/review/");
 } finally {

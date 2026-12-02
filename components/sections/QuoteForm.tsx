@@ -36,11 +36,11 @@ export function QuoteForm({ locale, ui }: Props) {
 
   const set = (k: keyof Quote) => (e: { target: { value: string } }) => setValues((v) => ({ ...v, [k]: e.target.value }));
   const field =
-    "mt-2 w-full rounded-xl border border-border bg-bg px-4 py-3 text-base text-text placeholder:text-muted/70 transition-colors focus:border-accent-2 focus:outline-none aria-[invalid=true]:border-red-400";
+    "mt-2 w-full rounded-xl border border-border bg-bg px-4 py-3 text-base text-text placeholder:text-muted/70 transition-colors focus:border-accent-2 aria-[invalid=true]:border-[var(--danger)]";
   const label = "text-sm font-medium";
   const err = (k: keyof Quote) =>
     errors[k] ? (
-      <p id={`orc-${k}-erro`} className="mt-1.5 text-sm text-red-300">
+      <p id={`orc-${k}-erro`} className="mt-1.5 text-sm text-[var(--danger)]">
         {errors[k]}
       </p>
     ) : null;

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00Z",
+  "title": "Design System: Társis Barreto · Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "structure-blue": { "role": "primary", "displayName": "Structure Blue", "canonical": "#2f5bff", "lightTheme": "#2346e0", "cssVar": "--accent", "tonalRamp": ["#0f193d","#001c85","#0028bd","#0034f5","#335eff","#708eff","#adbfff","#ebeefa"] },
+      "flow-teal": { "role": "secondary", "displayName": "Flow Teal", "canonical": "#0ea5a4", "lightTheme": "#0b7f7e", "cssVar": "--accent-2", "tonalRamp": ["#133a39","#0a7a79","#0faead","#13e2e0","#43efee","#7bf4f3","#b4f9f8","#ecf9f9"] },
+      "live-lime": { "role": "tertiary", "displayName": "Live Lime", "canonical": "#b9f24a", "lightTheme": "#4d7c0f", "cssVar": "--lime", "tonalRamp": ["#2d3a12","#557c09","#79b00d","#9ce410","#b5f141","#cbf57a","#e2fab3","#f4f9ec"] },
+      "ice-glow": { "role": "tertiary", "displayName": "Ice Glow", "canonical": "#7dd3fc", "lightTheme": "#2346e0", "cssVar": "--glow", "tonalRamp": ["#102e3c","#035982","#047eb8","#06a4ef","#38bcfa","#73d0fc","#afe4fd","#ebf5fa"] },
+      "night-ground": { "role": "neutral", "displayName": "Night Ground", "canonical": "#070b18", "lightTheme": "#f7f8fc", "cssVar": "--bg", "tonalRamp": ["#070b18","#1a2033","#1e2f67","#2b4392","#617bd1","#90a3df","#c0caed","#eef0f6"] },
+      "night-ground-raised": { "role": "neutral", "displayName": "Night Ground Raised", "canonical": "#0b1224", "lightTheme": "#eef1f8", "cssVar": "--bg-2" },
+      "surface-veil": { "role": "neutral", "displayName": "Surface Veil", "canonical": "rgba(255, 255, 255, 0.04)", "lightTheme": "rgba(15, 23, 42, 0.03)", "cssVar": "--surface" },
+      "surface-veil-strong": { "role": "neutral", "displayName": "Surface Veil Strong", "canonical": "rgba(255, 255, 255, 0.07)", "lightTheme": "rgba(15, 23, 42, 0.06)", "cssVar": "--surface-strong" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(148, 163, 184, 0.16)", "lightTheme": "rgba(15, 23, 42, 0.12)", "cssVar": "--border" },
+      "signal-white": { "role": "neutral", "displayName": "Signal White", "canonical": "#e6ecf7", "lightTheme": "#0f172a", "cssVar": "--text" },
+      "slate-muted": { "role": "neutral", "displayName": "Slate Muted", "canonical": "#94a3bf", "lightTheme": "#475569", "cssVar": "--muted", "tonalRamp": ["#20252c","#323d53","#475776","#5c7199","#7f91b3","#a6b2ca","#ccd3e0","#f0f2f4"] },
+      "light-paper": { "role": "neutral", "displayName": "Light Paper (light theme ground)", "canonical": "#f7f8fc" },
+      "light-ink": { "role": "neutral", "displayName": "Light Ink (light theme text)", "canonical": "#0f172a" },
+      "light-structure-blue": { "role": "primary", "displayName": "Structure Blue on Paper", "canonical": "#2346e0" },
+      "light-flow-teal": { "role": "secondary", "displayName": "Flow Teal on Paper", "canonical": "#0b7f7e" },
+      "light-live-olive": { "role": "tertiary", "displayName": "Live Olive on Paper", "canonical": "#4d7c0f" }
+    },
+    "themes": {
+      "mechanism": "CSS custom properties on :root/[data-theme=dark] and [data-theme=light], mapped to Tailwind colors via @theme inline in app/globals.css; theme persisted in localStorage.",
+      "default": "dark",
+      "focusColor": { "dark": "#b9f24a", "light": "#2346e0" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero name only, low-left over the constellation; surname in flow teal." },
+      "display-closing": { "displayName": "Display Closing", "purpose": "Contact headline that closes the page." },
+      "figure": { "displayName": "Figure", "purpose": "Metric values, tabular, counted up once on view." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles from sm up; balanced wrap." },
+      "headline-mobile": { "displayName": "Headline (mobile)", "purpose": "Section titles below sm." },
+      "title": { "displayName": "Title", "purpose": "Case-study titles (1.5rem below sm)." },
+      "title-sm": { "displayName": "Title Small", "purpose": "Sub-heads, job titles, service names." },
+      "station-label": { "displayName": "Station Label", "purpose": "Name on each wire station." },
+      "lead": { "displayName": "Lead", "purpose": "Supporting lines under headlines, muted." },
+      "body": { "displayName": "Body", "purpose": "Reading text." },
+      "label": { "displayName": "Label", "purpose": "Field labels, muted sub-labels, nav links." },
+      "node-tag": { "displayName": "Node Tag", "purpose": "Floating labels on constellation nodes." },
+      "readout-mono": { "displayName": "Readout Mono", "purpose": "Tool-call names in the agent readout, in lime." }
+    },
+    "shadows": [
+      { "name": "action-glow", "value": "0 14px 34px -14px var(--accent)", "purpose": "Under primary pill buttons at rest." },
+      { "name": "action-glow-hover", "value": "0 18px 44px -12px var(--accent)", "purpose": "Primary buttons on hover." },
+      { "name": "mark-glow", "value": "0 6px 20px -6px var(--accent)", "purpose": "TB monogram in the nav." },
+      { "name": "live-halo", "value": "0 0 14px var(--lime)", "purpose": "Lit stations (12px in the agent readout)." },
+      { "name": "ground-ring", "value": "0 0 0 4px var(--bg)", "purpose": "Punches a case station out of the spine wire." },
+      { "name": "toast-drop", "value": "0 12px 40px -12px rgb(0 0 0 / 0.6)", "purpose": "Locale suggestion toast only." }
+    ],
+    "atmosphere": {
+      "bodyBackground": "radial-gradient(60rem 40rem at 85% -10%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 60%), radial-gradient(50rem 35rem at -10% 30%, color-mix(in oklab, var(--accent-2) 14%, transparent), transparent 60%), var(--bg)",
+      "grain": "SVG feTurbulence fractalNoise (baseFrequency 0.9, 2 octaves) at opacity 0.06, fixed, only at min-width 768px and pointer: fine",
+      "navGlass": "background var(--bg) at 70%, backdrop-filter blur(12px), hairline bottom border at 60%",
+      "selection": "color-mix(in oklab, var(--accent) 45%, transparent)",
+      "focusRing": "outline 2px solid var(--focus); outline-offset 3px; border-radius 6px"
+    },
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "The single easing for buttons, stations, wires." },
+      { "name": "duration-control", "value": "300ms", "purpose": "Button transform/shadow/border/color." },
+      { "name": "duration-station", "value": "500ms", "purpose": "Station light-up and text settle; service hover tick." },
+      { "name": "duration-wire-fill", "value": "700ms", "purpose": "Wire fill length; hero poster fade." },
+      { "name": "wire-grow", "value": "900ms scaleY 0→1 from top", "purpose": "Agent readout wire on each reply." },
+      { "name": "counter", "value": "1400ms, ease-out quartic, at 60% visibility", "purpose": "Metric figures count up once." },
+      { "name": "magnetic", "value": "translate 18% x / 28% y of pointer offset", "purpose": "Buttons, mouse pointer only." },
+      { "name": "case-pin", "value": "ScrollTrigger pin start 'top top+=64', end '+=110%', scrub; progress x1.25", "purpose": "Case diagrams assemble on scroll, min-width 1024px only." },
+      { "name": "lenis", "value": "lerp 0.1, smoothWheel, anchor offset -72", "purpose": "Smooth scroll on fine pointers only." },
+      { "name": "reduced-motion", "value": "animation/transition 0.01ms; no 3D, Lenis, pins, magnetic or counting", "purpose": "Finished states rendered statically." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ],
+    "scene": {
+      "renderer": "React Three Fiber, dpr [1, 1.75], alpha, camera z 7 fov 42",
+      "colors": { "node": "#2f5bff", "hub": "#b9f24a", "edges": "#0ea5a4 at 0.5", "dust": "#0ea5a4 at 0.55", "light": "#7dd3fc" },
+      "gating": "capable device, no reduced motion, mounted after idle; frameloop stops offscreen; static poster /hero-fallback.png otherwise"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main door and every submit: blue pill with an under-glow.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Hire me <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7l10 10M17 9v8H9\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 9999px; background: var(--accent, #2f5bff); color: #fff; font-family: Inter, ui-sans-serif, sans-serif; font-size: 0.95rem; font-weight: 500; text-decoration: none; box-shadow: 0 14px 34px -14px var(--accent, #2f5bff); transition: transform 300ms cubic-bezier(0.22,1,0.36,1), box-shadow 300ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary:hover { box-shadow: 0 18px 44px -12px var(--accent, #2f5bff); } .ds-btn-primary:focus-visible { outline: 2px solid var(--focus, #b9f24a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Second door: hairline pill, blurred ground, teal border on hover.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">See a system</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 9999px; border: 1px solid var(--border, rgba(148,163,184,0.16)); background: color-mix(in oklab, var(--bg, #070b18) 40%, transparent); backdrop-filter: blur(8px); color: var(--text, #e6ecf7); font-family: Inter, ui-sans-serif, sans-serif; font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: border-color 300ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-ghost:hover { border-color: var(--accent-2, #0ea5a4); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--focus, #b9f24a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Borderless muted action, brightens on hover (WhatsApp shortcut).",
+      "html": "<a class=\"ds-btn-quiet\" href=\"#\">WhatsApp</a>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 9999px; color: var(--muted, #94a3bf); font-family: Inter, ui-sans-serif, sans-serif; font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: color 300ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-quiet:hover { color: var(--text, #e6ecf7); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--focus, #b9f24a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation Rail",
+      "kind": "nav",
+      "refersTo": "nav-cv-pill",
+      "description": "Thin fixed top rail: monogram, muted anchor links, CV pill that fills blue on hover.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\"><span>TB</span></a><ul class=\"ds-nav-links\"><li><a href=\"#\">Cases</a></li><li><a href=\"#\">Experience</a></li><li><a href=\"#\">Contact</a></li></ul><a class=\"ds-nav-cv\" href=\"#\">CV</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; padding: 0 24px; background: color-mix(in oklab, var(--bg, #070b18) 70%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border, rgba(148,163,184,0.16)); font-family: Inter, ui-sans-serif, sans-serif; } .ds-nav-mark span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--accent, #2f5bff); color: #fff; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 0.8rem; font-weight: 700; box-shadow: 0 6px 20px -6px var(--accent, #2f5bff); } .ds-nav-mark { text-decoration: none; } .ds-nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; } .ds-nav-links a { display: block; padding: 8px 12px; border-radius: 6px; font-size: 0.875rem; color: var(--muted, #94a3bf); text-decoration: none; transition: color 150ms; } .ds-nav-links a:hover { color: var(--text, #e6ecf7); } .ds-nav-cv { display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 9999px; border: 1px solid var(--border, rgba(148,163,184,0.16)); color: var(--text, #e6ecf7); font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: background-color 150ms, border-color 150ms, color 150ms; } .ds-nav-cv:hover { background: var(--accent, #2f5bff); border-color: var(--accent, #2f5bff); color: #fff; } .ds-nav a:focus-visible { outline: 2px solid var(--focus, #b9f24a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "Hairline pill for skills and script picking; selected state is lime.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Scheduling</button><button class=\"ds-chip\" aria-pressed=\"false\">Pricing</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { min-height: 44px; padding: 8px 16px; border-radius: 9999px; border: 1px solid var(--border, rgba(148,163,184,0.16)); background: transparent; color: var(--muted, #94a3bf); font-family: Inter, ui-sans-serif, sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: border-color 150ms, color 150ms; } .ds-chip:hover { border-color: var(--accent-2, #0ea5a4); color: var(--text, #e6ecf7); } .ds-chip[aria-pressed=true] { border-color: var(--lime, #b9f24a); background: color-mix(in oklab, var(--lime, #b9f24a) 10%, transparent); color: var(--text, #e6ecf7); } .ds-chip:focus-visible { outline: 2px solid var(--focus, #b9f24a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Quote form field: hairline border on ground, 12px corners, teal border on focus.",
+      "html": "<label class=\"ds-field\"><span>Name</span><input placeholder=\"Your name\" /></label>",
+      "css": ".ds-field { display: block; font-family: Inter, ui-sans-serif, sans-serif; } .ds-field span { font-size: 0.875rem; font-weight: 500; color: var(--text, #e6ecf7); } .ds-field input { display: block; width: 100%; margin-top: 8px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border, rgba(148,163,184,0.16)); background: var(--bg, #070b18); color: var(--text, #e6ecf7); font-size: 1rem; transition: border-color 150ms; } .ds-field input::placeholder { color: color-mix(in oklab, var(--muted, #94a3bf) 70%, transparent); } .ds-field input:focus-visible { border-color: var(--accent-2, #0ea5a4); outline: 2px solid var(--focus, #b9f24a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Wire Diagram",
+      "kind": "custom",
+      "refersTo": "station-node-lit",
+      "description": "Signature: hairline track with a teal fill and 11px stations; lit stations are lime with a halo.",
+      "html": "<div class=\"ds-wire\"><span class=\"ds-wire-track\"><span class=\"ds-wire-fill\"></span></span><ol><li class=\"is-lit\"><b>WhatsApp</b><small>Patient writes in</small></li><li class=\"is-lit\"><b>AI agent</b><small>Reads the schedule</small></li><li><b>Database</b><small>Books the slot</small></li></ol></div>",
+      "css": ".ds-wire { position: relative; font-family: Inter, ui-sans-serif, sans-serif; color: var(--text, #e6ecf7); } .ds-wire-track { position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: var(--border, rgba(148,163,184,0.16)); } .ds-wire-fill { position: absolute; left: 0; top: 0; width: 100%; height: 50%; background: var(--accent-2, #0ea5a4); transition: height 700ms cubic-bezier(0.22,1,0.36,1); } .ds-wire ol { list-style: none; margin: 0; padding: 0 0 0 32px; display: grid; gap: 24px; } .ds-wire li { position: relative; opacity: 0.35; transform: translateY(6px); transition: opacity 500ms cubic-bezier(0.22,1,0.36,1), transform 500ms cubic-bezier(0.22,1,0.36,1); } .ds-wire li::before { content: ''; position: absolute; left: -32px; top: 4px; width: 11px; height: 11px; box-sizing: border-box; border-radius: 9999px; border: 2px solid var(--border, rgba(148,163,184,0.16)); background: var(--bg, #070b18); transition: background-color 500ms, border-color 500ms, box-shadow 500ms; } .ds-wire li.is-lit { opacity: 1; transform: none; } .ds-wire li.is-lit::before { border-color: var(--lime, #b9f24a); background: var(--lime, #b9f24a); box-shadow: 0 0 14px var(--lime, #b9f24a); } .ds-wire b { display: block; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 0.95rem; font-weight: 600; } .ds-wire small { display: block; margin-top: 4px; font-size: 0.875rem; color: var(--muted, #94a3bf); }"
+    },
+    {
+      "name": "Hairline Row",
+      "kind": "card",
+      "description": "The system's substitute for cards: asymmetric two-column row between hairlines, with a lime tick and glow title on hover.",
+      "html": "<div class=\"ds-rows\"><a class=\"ds-row\" href=\"#\"><h3>WhatsApp AI agents</h3><p>Measured on batteries of real conversations, cost per reply tracked.</p></a><a class=\"ds-row\" href=\"#\"><h3>CRMs on Supabase</h3><p>Row Level Security tested in the database.</p></a></div>",
+      "css": ".ds-rows { border-top: 1px solid color-mix(in oklab, var(--border, rgba(148,163,184,0.16)) 70%, transparent); } .ds-row { position: relative; display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap: 32px; padding: 32px 0; border-bottom: 1px solid color-mix(in oklab, var(--border, rgba(148,163,184,0.16)) 70%, transparent); color: var(--text, #e6ecf7); text-decoration: none; font-family: Inter, ui-sans-serif, sans-serif; } .ds-row::before { content: ''; position: absolute; left: -16px; top: 50%; width: 0; height: 1px; background: var(--lime, #b9f24a); transition: width 500ms cubic-bezier(0.22,1,0.36,1); } .ds-row:hover::before { width: 12px; } .ds-row h3 { margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; transition: color 150ms; } .ds-row:hover h3 { color: var(--glow, #7dd3fc); } .ds-row p { margin: 0; line-height: 1.625; color: var(--muted, #94a3bf); } .ds-row:focus-visible { outline: 2px solid var(--focus, #b9f24a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Chat Bubbles",
+      "kind": "custom",
+      "refersTo": "chat-bubble-user",
+      "description": "Agent demo: user in structure blue (right), agent in veil (left), tail corner reduced to 6px.",
+      "html": "<ol class=\"ds-chat\"><li class=\"ds-chat-user\">Do you have a slot on Friday?</li><li class=\"ds-chat-agent\">Yes, 10:30 with Dr. Lima. Shall I book it?</li></ol>",
+      "css": ".ds-chat { display: flex; flex-direction: column; gap: 12px; list-style: none; margin: 0; padding: 20px; border: 1px solid var(--border, rgba(148,163,184,0.16)); border-radius: 16px; background: var(--bg-2, #0b1224); font-family: Inter, ui-sans-serif, sans-serif; } .ds-chat li { max-width: 85%; padding: 10px 16px; border-radius: 16px; font-size: 0.95rem; line-height: 1.375; } .ds-chat-user { align-self: flex-end; border-bottom-right-radius: 6px; background: var(--accent, #2f5bff); color: #fff; } .ds-chat-agent { align-self: flex-start; border-bottom-left-radius: 6px; background: var(--surface-strong, rgba(255,255,255,0.07)); color: var(--text, #e6ecf7); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Living System Map",
+    "overview": "The page is a network in production seen at night. A night-blue ground carries a faint grain and two soft color washes (blue high right, teal low left); on it, hairline wires connect labeled stations, and light travels along them. Every reusable element is a node, a wire or a readout: case studies are circuits whose stations light in order, the career timeline is a wire with stops, the agent demo shows its internals as a lit wire beside the chat. Rows separated by hairlines replace card grids.\n\nDensity is editorial rather than dashboard: wide sections (128px vertical rhythm on desktop), large tight Space Grotesk statements, Inter for reading at a relaxed 1.625 line height. Color is strictly functional. Blue is structure and primary action, teal is flow (wires, secondary emphasis, hover borders), lime is reserved for what is live or lit. Motion follows the same logic: things fill, light up and assemble as you scroll, and all of it collapses to the finished state under reduced motion.\n\nDark is the default world; the light theme is a faithful re-mapping of the same roles onto paper, with every accent darkened to keep AA contrast.",
+    "keyCharacteristics": [
+      "Night-blue ground with grain and two radial color washes, no flat black.",
+      "Hairline wires (1px) with 11px round stations; lit stations go lime with a soft halo.",
+      "Rows divided by hairlines instead of cards; bordered panels only for the chat demo.",
+      "Pill-shaped actions with a blue under-glow; magnetic pull on fine pointers.",
+      "3D constellation hero (R3F) with a static poster fallback.",
+      "Scroll-driven assembly on large screens only; reduced motion shows the finished state."
+    ],
+    "rules": [
+      { "name": "The Lime Is Live Rule", "body": "Lime marks only something live, lit or selected: an active state, a finished station, a live figure, a focus ring. Never a decorative fill, never body text.", "section": "colors" },
+      { "name": "The Three Signals Rule", "body": "Blue builds, teal flows, lime lights. A new element takes the color of its role, not of its neighbor.", "section": "colors" },
+      { "name": "The Darken On Paper Rule", "body": "In the light theme every accent is replaced by its darkened twin (blue #2346e0, teal #0b7f7e, lime becomes olive #4d7c0f). Never reuse dark-theme accent hexes on the light ground.", "section": "colors" },
+      { "name": "The Statements Tight Rule", "body": "Display-family headings run negative tracking (-0.02em to -0.04em) and line heights at or under 1.05 at headline size and above. Body text never does.", "section": "typography" },
+      { "name": "The No Kicker Rule", "body": "Sections open on the headline itself. There are no eyebrow labels, uppercase tracked overlines or numbered prefixes anywhere in the build; do not add them.", "section": "typography" },
+      { "name": "The Light Not Lift Rule", "body": "A shadow is either a glow in the element's own signal color or it does not exist. No neutral card shadows.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do express sequences as a wire with 11px stations (track at 5px, content indented 32px), filling in flow teal and lighting stations in lime.",
+      "Do separate content with hairline rows and asymmetric fractional grids (4/8, 5/7, 7/5).",
+      "Do use full-pill actions at least 44px tall; primary in structure blue with the action glow.",
+      "Do set statements in Space Grotesk 600 with negative tracking, and reading text in Inter at 1.625 line height.",
+      "Do keep lime for live, lit, selected or focused states and live figures.",
+      "Do gate scroll pins to lg, smooth scroll to fine pointers, and render the finished state under reduced motion.",
+      "Do give every 3D or animated visual a static fallback that carries the same content."
+    ],
+    "donts": [
+      "Don't build grids of equal cards; the only bordered panels are the chat demo's window and readout.",
+      "Don't use lime as a decorative fill, background band or body text color.",
+      "Don't add eyebrow labels, uppercase tracked overlines or section numbers above headlines.",
+      "Don't use neutral drop shadows on content; depth is glow, tone and hairlines.",
+      "Don't reuse dark-theme accent hexes in the light theme.",
+      "Don't use emoji or text glyphs as icons; icons are inline SVG at 1.75 stroke."
+    ]
+  }
+}

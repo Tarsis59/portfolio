@@ -29,14 +29,16 @@ export function HeroVisual({ labels, alt }: { labels: string[]; alt: string }) {
 
   return (
     <div className="absolute inset-0">
-      {/* eslint-disable-next-line @next/next/no-img-element -- static poster, sized by CSS */}
-      <img
-        src="/hero-fallback.png"
-        alt={live ? "" : alt}
-        aria-hidden={live || undefined}
-        fetchPriority="high"
-        className={`absolute inset-x-0 top-0 h-[52%] w-full object-cover object-[72%_0%] md:h-full md:object-right-top transition-opacity duration-700 ${live ? "opacity-0" : "opacity-90"}`}
-      />
+      <picture>
+        <source media="(max-width: 767px)" srcSet="/hero-fallback-mobile.png" />
+        <img
+          src="/hero-fallback.png"
+          alt={live ? "" : alt}
+          aria-hidden={live || undefined}
+          fetchPriority="high"
+          className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-700 md:object-right-top ${live ? "opacity-0" : "opacity-90"}`}
+        />
+      </picture>
       {live ? <ConstellationCanvas labels={labels} /> : null}
     </div>
   );

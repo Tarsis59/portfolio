@@ -14,6 +14,7 @@
   --accent: #2f5bff;
   --accent-2: #0ea5a4;
   --lime: #b9f24a;
+  --danger: #fca5a5;
   --glow: #7dd3fc;
   --focus: #b9f24a;
   color-scheme: dark;
@@ -30,6 +31,7 @@
   --accent: #2346e0;
   --accent-2: #0b7f7e;
   --lime: #4d7c0f;
+  --danger: #b91c1c;
   --glow: #2346e0;
   --focus: #2346e0;
   color-scheme: light;
