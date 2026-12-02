@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
-import { getContent, isLocale } from "@/content";
+import { getContent, githubStats, isLocale } from "@/content";
 import { Hero } from "@/components/sections/Hero";
+import { Metrics } from "@/components/sections/Metrics";
+import { Services } from "@/components/sections/Services";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -10,6 +12,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Hero content={c} />
+      <Metrics metrics={c.metrics} contributions={githubStats.contributions} locale={lang} title={c.ui.metricsTitle} />
+      <Services services={c.services} title={c.ui.servicesTitle} />
     </>
   );
 }
