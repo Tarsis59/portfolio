@@ -8,7 +8,7 @@ export function Metrics({ metrics, contributions, locale, title }: Props) {
   return (
     <section id="numeros" aria-labelledby="numeros-titulo" className="relative border-y border-border/70 bg-bg-2/60">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16">
-        <h2 id="numeros-titulo" className="font-display text-sm font-medium text-muted">
+        <h2 id="numeros-titulo" className="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
           {title}
         </h2>
         <dl className="mt-8 grid grid-cols-1 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-0">
@@ -21,7 +21,7 @@ export function Metrics({ metrics, contributions, locale, title }: Props) {
               >
                 <dt className="order-2 font-display text-base font-medium text-text">{m.label}</dt>
                 <dd className="order-1 font-display text-[clamp(2.6rem,5vw,3.6rem)] font-semibold leading-none tracking-[-0.03em]">
-                  <Counter to={value} className={m.id === "agent" ? "text-lime" : m.id === "cost" ? "text-accent-2" : ""} />
+                  <Counter to={value} className={m.id === "contrib" ? "text-lime" : m.id === "cost" ? "text-accent-2" : ""} />
                 </dd>
                 <dd className="order-3 max-w-[30ch] text-sm leading-relaxed text-muted">{m.context}</dd>
               </div>

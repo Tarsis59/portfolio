@@ -13,6 +13,23 @@ export function AgentDemo({ locale, ui }: Props) {
   const [state, setState] = useState<ChatState>({ scriptId: null, shown: 0, typing: false });
   const script = scripts.find((s) => s.id === state.scriptId) ?? null;
   const logRef = useRef<HTMLOListElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Start the first conversation on its own when the section comes into view.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        setState((s) => (s.scriptId ? s : startScript(scripts[0].id)));
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [scripts]);
 
   useEffect(() => {
     if (!script || isDone(state, script)) return;
@@ -32,7 +49,7 @@ export function AgentDemo({ locale, ui }: Props) {
   const lastInside = [...visible].reverse().find((t) => t.inside)?.inside;
 
   return (
-    <section id="agente" aria-labelledby="agente-titulo" className="relative py-24 sm:py-32">
+    <section ref={sectionRef} id="agente" aria-labelledby="agente-titulo" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <h2 id="agente-titulo" className="max-w-3xl font-display text-3xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">
           {ui.agentTitle}
@@ -73,7 +90,7 @@ export function AgentDemo({ locale, ui }: Props) {
             </div>
             <ol ref={logRef} aria-live="polite" className="flex h-80 flex-col gap-3 overflow-y-auto px-5 py-5 sm:h-96">
               {visible.length === 0 ? (
-                <li className="m-auto text-center text-sm text-muted">{ui.agentPick} ↑</li>
+                <li className="m-auto text-center text-sm text-muted">{ui.agentPick}</li>
               ) : null}
               {visible.map((t, i) => (
                 <li

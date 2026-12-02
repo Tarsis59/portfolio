@@ -38,7 +38,7 @@ try {
       await page.screenshot({ path: `.impeccable/review/${slug}-${name}-full.png`, fullPage: true });
       if (path === "/" && name === "desktop") {
         await page.addStyleTag({
-          content: "header,#inicio>div:not(.absolute),#inicio h1,#inicio p,#inicio a{visibility:hidden!important}",
+          content: "header,[role=status],#inicio>div:not(.absolute),#inicio h1,#inicio p,#inicio a{visibility:hidden!important}",
         });
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.waitForTimeout(600);
